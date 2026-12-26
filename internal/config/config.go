@@ -2,6 +2,7 @@ package config
 
 import (
 	"log"
+	"math"
 	"os"
 	"strconv"
 	"strings"
@@ -98,16 +99,16 @@ func NewConfig() *Config {
 	// Parse the soft token lifetime from the environment variables
 	envValSoftTokenLifetime := os.Getenv(envSoftTokenLifetime)
 	if envValSoftTokenLifetime != "" {
-
-		tokenSoftLifetimeParsed, err := strconv.ParseFloat(envValSoftTokenLifetime, 32)
+		tokenSoftLifetimeParsed, err := strconv.ParseFloat(envValSoftTokenLifetime, 64)
 		if err != nil {
 			log.Printf("failed to parse SOFT_TOKEN_LIFETIME: %v", err)
+		} else {
+			config.SoftTokenLifetime = tokenSoftLifetimeParsed
 		}
-		config.SoftTokenLifetime = tokenSoftLifetimeParsed
 	}
 
 	// Enforce that SoftTokenLifetime is between 0 and 1
-	if config.SoftTokenLifetime < 0 || config.SoftTokenLifetime > 1 {
+	if math.IsNaN(config.SoftTokenLifetime) || config.SoftTokenLifetime < 0 || config.SoftTokenLifetime > 1 {
 		config.SoftTokenLifetime = 0.5
 	}
 

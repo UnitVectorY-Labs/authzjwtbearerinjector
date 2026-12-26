@@ -121,7 +121,7 @@ func GetCachedToken(config config.Config, privateKey *rsa.PrivateKey, metadataTo
 
 	// Step 11: Calculate soft expiry based on the configurable lifetime ratio
 	lifetime := expiry.Sub(issuedAt)
-	softExpiry := time.Now().Add(time.Duration(float32(lifetime) * float32(config.SoftTokenLifetime)))
+	softExpiry := time.Now().Add(time.Duration(float64(lifetime) * config.SoftTokenLifetime))
 
 	// Step 12: Update the cached token value
 	newCachedTokenValue := CachedTokenValue{
